@@ -1,0 +1,436 @@
+/* ===== Global Reset & Fonts ===== */
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background-color: #fdfdfd;
+    margin: 0;
+    color: #333;
+    line-height: 1.6;
+    background-image: url("assets/images/background.jpg");
+	background-size: cover;       /* Isi penuh skrin */
+    background-repeat: no-repeat; /* Jangan ulang gambar */
+    background-position: center;  /* Pusatkan gambar */
+    background-attachment: fixed; /* Kekalkan gambar semasa scroll */
+   
+}
+
+
+/* ===== Header / Navigation ===== */
+header {
+    background: linear-gradient(90deg, #6a1b9a, #9c27b0);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffd700;
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: #ffd700;
+    border-radius: 3px;
+}
+
+/* ===== Filters ===== */
+.filters {
+    background: #fff;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 950px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.filters form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filters label {
+    flex: 1;
+    font-weight: 500;
+    color: #444;
+}
+
+select, button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+button {
+    background: linear-gradient(90deg, #6a1b9a, #9c27b0);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s ease, transform 0.2s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #4a148c, #6a1b9a);
+    transform: scale(1.03);
+}
+
+/* ===== Products Grid ===== */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+.product {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+	
+}
+
+.product img {
+    width: 60%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.product h3 {
+    margin: 10px 0 5px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #6a1b9a;
+}
+
+.product p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Price highlight */
+.product .price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #d4af37;
+    margin-top: 10px;
+}
+
+/* ===== Contact Section ===== */
+.contact-section {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 40px auto;
+    gap: 20px;
+    max-width: 1000px;
+}
+
+.contact-box {
+    flex: 1 1 45%;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-5px);
+}
+
+.contact-box h3 {
+    color: #6a1b9a;
+    margin-bottom: 10px;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #f7f7f7;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #777;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* General page styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Cart heading */
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Cart item display */
+p {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 10px auto;
+    width: 80%;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Empty cart message */
+p:empty {
+    color: #999;
+    font-style: italic;
+}
+
+/* Button styling */
+button {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 20px auto;
+    display: block;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #c9302c;
+}
+
+<!-- HTML Button -->
+<button id="shopBtn" class="btn-shop">Start Shopping</button>
+
+<!-- CSS Styling -->
+<style>
+.btn-shop {
+  background-color: #6c5ce7;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-shop:hover {
+  background-color: #a29bfe;
+  transform: scale(1.05);
+}
+
+.btn-shop:active {
+  background-color: #4b4bff;
+  transform: scale(0.98);
+}
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #222;
+  background: #fff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Home layout */
+.home {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.home-text {
+  flex: 1 1 55%;
+}
+
+.home-text h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.home-text p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #;
+}
+
+/* Buttons */
+.home-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-primary {
+  background: #6a1b9a;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: #4a148c;
+}
+
+.btn-secondary {
+  border: 1px solid #ccc;
+  color: #333;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  background: #fff;
+
+}
+.btn-secondary:hover {
+  background: #f5f5f5;
+}
+
+.home2 {
+  flex: 1 1 40%;
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.home2 h2 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.home2 ul {
+  padding-left: 20px;
+  margin: 0;
+  color: #444;
+}
+
+.home2 li {
+  margin-bottom: 10px;
+}
+
+
+.fragrance {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.fragrance h2 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.fragrance-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.tile {
+  flex: 1 1 180px;
+  padding: 20px;
+  background: #f7f7f7;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+}
+
+.tile:hover {
+  background: #4a148c;
+  color: #fff;
+}
+
+.fragrance-cta p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+td:contains("Pending") { color: orange; }
+td:contains("Delivered") { color: green; }
+td:contains("Cancelled") { color: red; }
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
